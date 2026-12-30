@@ -19,7 +19,11 @@ Use Node 24 and run `npm ci`, then `npm run dev`. Without an Amplify backend, th
 
 ## Delivery and checks
 
-The Amplify build command is `npm run verify`. It generates a first-page snapshot, checks the catalogue, model behavior, signup errors, consent-weighted recommendations and caching, then compiles TypeScript and builds Vite assets. Amplify runs the migrations in order. Keep schema changes backward-compatible with the last successful release.
+Pushes to `main` automatically build and publish [the Amplify site](https://scentiq-test.amplify.app/). Check the commit and release status in **Amplify → scentiq-test → Deployments**. Automatic pull request previews are off. The separate preview environment tracks only the reserved `amplify-preview` branch.
+
+Amplify installs the locked dependencies with `npm ci` and runs `npm run verify`. This generates the first catalogue page, checks the model, account handling, consent and cache behavior, then compiles TypeScript and builds the Vite assets in `dist`. Run the same commands locally before pushing.
+
+Database migrations run before the frontend build. Keep previously applied files unchanged and make new migrations compatible with the currently served version.
 
 The live and preview environments are isolated from the original site. Owner statistics are accessible through a separate local Windows utility. This repository contains no dashboard read credential, visitor history or account exports.
 
