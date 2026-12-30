@@ -1,0 +1,36 @@
+{
+  "name": "scentiq-test",
+  "version": "1.0.0",
+  "description": "ScentIQ perfume discovery, scent recommendations and a personal fragrance vault",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "predev": "node tools/prepare.mjs",
+    "test": "node --test tests/engine.test.mjs tests/phase2.test.mjs",
+    "preview": "vite preview",
+    "verify": "node tools/prepare.mjs && npm test && npm run build"
+  },
+  "keywords": [],
+  "author": "Hashir Ansari",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@aws-amplifygen3/backend-client-js": "1.0.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}

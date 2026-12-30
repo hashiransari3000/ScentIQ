@@ -1,0 +1,662 @@
+.tool-links,
+.day-layout,
+.gift-columns,
+.gift-results,
+.examples,
+.personality {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.tool-links {
+  margin: 26px 0 0;
+}
+.tool-link,
+.tool-icon,
+.choice-row,
+.weather-check,
+.weather-check label,
+.daily-stamp,
+.daily-others button,
+.gift-actions,
+.chosen-gift,
+.dupe-direction,
+.personality button,
+.value-details > div {
+  display: flex;
+  align-items: center;
+}
+.tool-link {
+  text-align: left;
+  gap: 15px;
+  padding: 19px 22px;
+  border-radius: 22px;
+  color: var(--ink);
+  background: linear-gradient(115deg, var(--start), var(--end));
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.tool-link:hover,
+.personality button:hover,
+.examples button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #40347f10;
+}
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--hue);
+  background: #fffc;
+  justify-content: center;
+  flex: none;
+  border-radius: 17px;
+}
+.tool-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.tool-link > svg,
+.daily-others button > svg,
+.chosen-gift button {
+  margin-left: auto;
+  flex: none;
+  color: var(--hue, var(--purple));
+}
+.tool-link b,
+.personality b {
+  font: 800 18px/1.26 var(--display);
+  letter-spacing: -0.04em;
+}
+.tool-link small,
+.personality small,
+.daily-others small,
+.forecast small {
+  font-size: 14px;
+  display: block;
+  color: #615975;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.daily-link,
+.day-planner,
+.daily-empty {
+  --start: #fff1cc;
+  --end: #ffe5db;
+  --hue: #c35414;
+}
+.gift-link,
+.gift-planner {
+  --start: #ffe0ef;
+  --end: #efdeff;
+  --hue: #ae2268;
+}
+.value-link {
+  --start: #d9f8ef;
+  --end: #e4efff;
+  --hue: #137363;
+}
+.value-link b {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+.value-link[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.value-link small:first-child {
+  margin: 0 0 4px;
+  color: #286759;
+  font-weight: 700;
+}
+.value-details {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 22px;
+}
+.value-details p,
+.today-best p,
+.gift-result p,
+.planner p,
+.daily-empty p {
+  color: #5e5772;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 8px 0 16px;
+}
+.value-details > div {
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.value-details button {
+  text-align: left;
+  font-weight: 650;
+}
+.value-details button:hover {
+  color: var(--purple);
+}
+.vault-summary .skeleton {
+  height: 104px;
+  margin: 0;
+}
+.dupe-direction {
+  padding: 5px;
+  background: #f5f2fb;
+  border-radius: 30px;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+}
+.dupe-direction button,
+.choice-row button {
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 11px 18px;
+}
+.dupe-direction button[aria-pressed='true'] {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 2px 7px #4b37871a;
+}
+.dupe-direction button:hover {
+  color: var(--purple);
+}
+.examples {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.examples button {
+  align-self: start;
+  transition: transform 0.25s;
+  border-radius: 16px;
+}
+.examples .mini-img {
+  height: auto;
+  aspect-ratio: 1;
+}
+.day-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 24px;
+}
+.planner,
+.daily-empty {
+  border-radius: 28px;
+  padding: clamp(22px, 3.3vw, 46px);
+  background: linear-gradient(128deg, var(--start), #fff7f4 86%, var(--end));
+}
+.day-planner {
+  background: linear-gradient(122deg, #fff2d2, #fff2ed);
+}
+.daily-empty {
+  text-align: center;
+  padding-block: 60px;
+}
+.daily-empty .tool-icon {
+  margin: 0 auto 17px;
+}
+.planner h3 {
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+.choice-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.choice-row button,
+.personality button {
+  background: #fffe;
+  border: 1px solid #ffffff90;
+}
+.choice-row button[aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+  box-shadow: 0 3px 9px #7143d825;
+}
+.choice-row button:hover,
+.personality button:hover {
+  border-color: var(--purple);
+}
+.choice-row + h3,
+.weather-check {
+  margin-top: 28px;
+}
+.weather-check,
+.gift-actions,
+.chosen-gift {
+  gap: 10px;
+}
+.weather-check label,
+.gift-actions input {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  color: var(--ink);
+  height: 46px;
+  padding: 0 15px;
+  min-width: 0;
+  flex: 1;
+}
+.weather-check input {
+  border: none;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  padding-left: 7px;
+}
+.weather-check label:focus-within {
+  outline: 2px solid var(--purple);
+}
+.weather-check .btn {
+  background: var(--ink);
+  color: white;
+  padding-inline: 16px;
+  flex: none;
+}
+.forecast {
+  color: #8e3a10;
+  font-size: 15px;
+  margin-top: 12px;
+}
+.forecast small {
+  font-size: 12px;
+}
+.forecast a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.today-best,
+.gift-result {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 13px;
+  overflow-wrap: anywhere;
+  padding: 24px;
+  border-radius: 26px;
+  background-image: radial-gradient(ellipse at 22% 52%, #fffc, transparent 65%);
+}
+.today-best {
+  padding: 22px 22px 22px 8px;
+  animation: rise 0.3s ease-out;
+}
+.today-best .mini-img {
+  height: 230px;
+  background: transparent;
+  isolation: auto;
+}
+.weather-check .btn:hover:not(:disabled) {
+  color: white;
+  background: #41365d;
+}
+.today-best .mini-img:hover img,
+.gift-result .mini-img:hover img {
+  transform: scale(1.05);
+}
+.daily-stamp {
+  background: #fffd;
+  width: fit-content;
+  font-weight: 750;
+  font-size: 13px;
+  border-radius: 20px;
+  padding: 6px 11px;
+  gap: 6px;
+}
+.daily-stamp svg {
+  color: #de6317;
+}
+.today-best .eyebrow {
+  margin: 14px 0 4px;
+  color: #564966;
+}
+.today-best .link {
+  color: #5728bb;
+}
+.daily-others button {
+  width: 100%;
+  gap: 14px;
+  padding: 14px 3px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.daily-others button:hover b {
+  color: var(--purple);
+}
+.daily-others .mini-img {
+  width: 62px;
+  height: 70px;
+  flex: none;
+}
+.gift-planner {
+  background: linear-gradient(124deg, #ffeaf1, #f4eeff 78%, #f0eaff);
+}
+.gift-planner > h3 {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+.personality {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.personality button {
+  position: relative;
+  flex-direction: column;
+  text-align: center;
+  gap: 9px;
+  border-radius: 20px;
+  padding: 18px 6px;
+  transition: transform 0.2s;
+}
+.personality button > svg {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: var(--purple);
+}
+.personality button[aria-pressed='true'] {
+  outline: 2px solid var(--purple);
+  background: #fcfbff;
+}
+.personality b {
+  font-size: 16px;
+}
+.personality small {
+  font-size: 13px;
+}
+.personality button:nth-child(6) .tool-icon {
+  color: #745222;
+  background: #fff1c9;
+}
+.personality button:nth-child(1) .tool-icon {
+  background: #dff3ff;
+  color: #126c99;
+}
+.personality button:nth-child(2) .tool-icon {
+  background: #ffe5f0;
+  color: #c82b6c;
+}
+.personality button:nth-child(3) .tool-icon {
+  background: #d9f6e9;
+  color: #198058;
+}
+.personality button:nth-child(4) .tool-icon {
+  background: #ffe5d2;
+  color: #be5213;
+}
+.personality button:nth-child(5) .tool-icon {
+  background: #eeecff;
+  color: #7346cf;
+}
+.gift-columns {
+  gap: 32px;
+  grid-template-columns: 1.2fr 1fr;
+}
+.gift-columns > div,
+.gift-actions label {
+  min-width: 0;
+}
+.gift-actions {
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 22px;
+}
+.gift-actions label {
+  font-weight: 700;
+  font-size: 15px;
+}
+.gift-actions input {
+  width: 100%;
+  display: block;
+  margin-top: 10px;
+  font-weight: 450;
+}
+.gift-actions .btn {
+  flex: none;
+}
+.gift-results {
+  margin-top: 18px;
+}
+.gift-result {
+  grid-template-columns: 32% minmax(0, 1fr);
+  border: 1px solid var(--line);
+  padding: 14px;
+  gap: 20px;
+}
+.gift-result .mini-img {
+  height: 155px;
+}
+.gift-result .label small {
+  margin: 0 0 5px;
+}
+.gift-result .source {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.gift-result p {
+  margin-bottom: 10px;
+}
+.chosen-gift {
+  border-radius: 26px;
+  padding: 7px 12px;
+  background: white;
+}
+.chosen-gift b {
+  overflow-wrap: anywhere;
+}
+@keyframes rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 1030px) {
+  .personality {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .day-layout,
+  .gift-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .today-best .mini-img {
+    height: 185px;
+  }
+  .gift-planner .large {
+    width: 100%;
+  }
+  .gift-actions label {
+    flex: 1;
+  }
+  .tool-link {
+    gap: 10px;
+    padding: 15px;
+  }
+  .tool-link b {
+    font-size: 16px;
+  }
+  .value-link b {
+    font-size: 22px;
+  }
+  .tool-link small {
+    font-size: 13px;
+  }
+  .examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  .tool-links {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .tool-link {
+    border-radius: 17px;
+    padding: 14px;
+  }
+  .tool-link .tool-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+  }
+  .tool-link .tool-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .tool-link b {
+    font-size: 15px;
+  }
+  .tool-link small {
+    font-size: 12px;
+  }
+  .tool-link > svg {
+    width: 15px;
+  }
+  .value-link b {
+    font-size: 20px;
+  }
+  .gift-results {
+    grid-template-columns: 1fr;
+  }
+  .personality {
+    gap: 8px;
+  }
+  .personality b {
+    font-size: 14px;
+  }
+  .personality small {
+    font-size: 12px;
+  }
+  .personality button > svg {
+    display: none;
+  }
+  .choice-row button,
+  .dupe-direction button {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .planner {
+    padding: 20px;
+  }
+  .planner h3 {
+    font-size: 17px;
+  }
+  .daily-others small,
+  .today-best p,
+  .gift-result p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 655px) {
+  .personality {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .personality button {
+    padding: 12px 6px;
+  }
+  .gift-planner .large .search input {
+    font-size: 14px;
+  }
+  .examples .label b {
+    font-size: 15px;
+  }
+  .tool-link {
+    gap: 8px;
+    padding: 13px 10px;
+  }
+}
+@media (max-width: 560px) {
+  .tool-links {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .tool-link {
+    padding: 12px 15px;
+    gap: 13px;
+  }
+  .tool-link b {
+    font-size: 16px;
+  }
+  .tool-link small {
+    margin-top: 2px;
+  }
+  .value-link b {
+    font-size: 21px;
+  }
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gift-actions .btn,
+  .weather-check .btn {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .gift-actions label {
+    font-size: 14px;
+  }
+  .weather-check label,
+  .gift-actions input {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .planner {
+    padding: 16px;
+    border-radius: 21px;
+  }
+  .personality .tool-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .personality .tool-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .personality b {
+    font-size: 13px;
+  }
+  .personality small {
+    font-size: 11px;
+  }
+  .today-best {
+    gap: 5px;
+    padding-left: 0;
+    grid-template-columns: 35% minmax(0, 1fr);
+  }
+  .gift-result {
+    padding: 10px;
+    gap: 13px;
+    border-radius: 18px;
+  }
+  .gift-result .mini-img {
+    height: 128px;
+  }
+}
+@media (max-width: 380px) {
+  .personality {
+    grid-template-columns: 1fr 1fr;
+  }
+  .weather-check,
+  .gift-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .weather-check label {
+    flex: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-best {
+    animation: none;
+  }
+  .personality button:hover,
+  .examples button:hover,
+  .tool-link:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ScentIQ — Personal fragrance guide",
+  "short_name": "ScentIQ",
+  "description": "Discover perfumes, find alternatives and build your collection.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#121228",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/app-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/app-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

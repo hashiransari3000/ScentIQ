@@ -1,0 +1,21 @@
+{
+  "name": "scentiq-test",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run verify",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "ScentIQ",
+      "user": { "changeEmail": { "enabled": true } },
+      "emailAndPassword": {
+        "enabled": true, "minPasswordLength": 12
+      }
+    }
+  }
+}

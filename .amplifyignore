@@ -1,0 +1,17 @@
+node_modules/
+.secrets/
+amplify.local.json
+.env*
+.git/
+.vercel/
+**/*.sqlite*
+**/*.key
+**/*.pem
+**/*.log
+api/
+server/
+tests/accounts.test.mjs
+tests/store.test.mjs
+tests/traffic.test.mjs
+dist/
+*.zip
