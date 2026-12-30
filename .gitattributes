@@ -1,0 +1,4 @@
+# Amplify verifies previously applied migrations byte-for-byte, including newlines.
+migrations/*.sql -text
+*.gz -text
+*.webp -text

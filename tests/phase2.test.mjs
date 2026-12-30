@@ -2,9 +2,20 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
 import { authRequest, accessMessage, identity, emailAddress } from '../src/access.mjs'
 import { createEngine, browserLoad } from '../src/engine.mjs'
 import { catalogue } from '../src/catalogue-version.mjs'
+test('deployed migrations keep their original bytes across operating systems', () => {
+  const recorded = {
+    '20261227215111_private_test_vault.sql':
+      '8e451f4dcf38541283aa7b0c1f79d9b07b0368ef7b8898bd8292a595683c47e5',
+    '20261230082500_phase_two.sql':
+      'd6a02862c93d2f24a01dc1738c6571e21e35f07157034627824581c8cf3055cc',
+  }
+  for (const [file, digest] of Object.entries(recorded))
+    assert.equal(createHash('sha256').update(readFileSync('migrations/' + file)).digest('hex'), digest)
+})
 test('username accounts remain compatible and mail uses a real address', () => {
   assert.deepEqual(identity(' Test_User '), {
     name: 'test_user',
